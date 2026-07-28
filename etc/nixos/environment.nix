@@ -13,6 +13,7 @@
     #chromium
     config.boot.kernelPackages.cpupower
     curl
+    desktop-file-utils
     fusuma
     git
     i2c-tools
@@ -33,12 +34,14 @@
     powertop
     radeontop
     ryzenadj
+    slack
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     vulkan-tools
     vulkan-loader
     vulkan-headers
     wget
     wireguard-tools
+    xdg-utils
     # https://github.com/iberianpig/fusuma/issues/173#issuecomment-2058984377
     ydotool
     # what about turbostat and cpupower?

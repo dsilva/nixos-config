@@ -126,20 +126,47 @@
 
   # virtualisation.waydroid.enable = true;
   virtualisation.containers.enable = true;
+  virtualisation.docker.enable = true;
+
   virtualisation = {
     podman = {
       enable = true;
 
       # Create a `docker` alias for podman, to use it as a drop-in replacement
-      dockerCompat = true;
+      #dockerCompat = true;
 
       # Required for containers under podman-compose to be able to talk to each other.
       defaultNetwork.settings.dns_enabled = true;
     };
   };
+  virtualisation.containers.registries.search = [ "docker.io" ];
+
   # Enable nvidia gpu acceleration in docker containers:
   # https://www.reddit.com/r/NixOS/comments/17p7f15/comment/k85eed9/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button
   # nixpkgs.config.cudaSupport = true;
   # virtualisation.docker.enableNvidia = true;
   # virtualisation.docker.extraOptions = "--add-runtime nvidia=/run/current-system/sw/bin/nvidia-container-runtime";
+
+  # Enable the XDG Desktop Portal framework
+  xdg.portal = {
+    enable = true;
+    
+    # Specify backend implementations to install
+    extraPortals = [
+      pkgs.xdg-desktop-portal-gtk    # Standard fallback portal for file-picking/open-uri
+    ];
+
+    # Define portal preference mapping rules (Required in modern portal versions)
+    config = {
+      common = {
+        default = [ "gnome" "gtk" ];
+      };
+    };
+  };
+  xdg.mime = {
+  enable = true;
+  defaultApplications = {
+    "x-scheme-handler/slack" = [ "slack.desktop" ];
+  };
+};
 }

@@ -12,6 +12,8 @@
       "input"
       "networkmanager"
       "wheel"
+      # needed for docker
+      "docker"
     ];
     packages = with pkgs; [
       #  thunderbird
