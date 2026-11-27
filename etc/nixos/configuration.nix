@@ -139,7 +139,7 @@
       defaultNetwork.settings.dns_enabled = true;
     };
   };
-  virtualisation.containers.registries.search = [ "docker.io" ];
+  virtualisation.containers.registries.settings.unqualified-search-registries = [ "docker.io" ];
 
   # Enable nvidia gpu acceleration in docker containers:
   # https://www.reddit.com/r/NixOS/comments/17p7f15/comment/k85eed9/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button

@@ -88,8 +88,6 @@ in
 
   # https://github.com/NixOS/nixpkgs/pull/282022
   boot.initrd.supportedFilesystems = [ "ext4" "vfat" ];
-  # https://github.com/NixOS/nixpkgs/issues/276374#issuecomment-2000252942
-  boot.initrd.systemd.enable = true;
 
   # might be already provided by services.hardware.openrgb.enable=true
   # boot.kernelModules = [ "i2c-dev" "i2c-piix4" ];

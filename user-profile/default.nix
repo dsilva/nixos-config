@@ -12,6 +12,7 @@ buildEnv {
     alacritty
     chatgpt
     code-cursor
+    codex
     comma
     cpupower-gui
     curl
