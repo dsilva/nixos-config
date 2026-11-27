@@ -10,6 +10,8 @@ buildEnv {
   extraOutputsToInstall = [ "out" "bin" "lib" ];
   paths = [
     alacritty
+    chatgpt
+    code-cursor
     comma
     cpupower-gui
     curl
@@ -35,7 +37,7 @@ buildEnv {
     # TODO: check that vp9 hardware decoding works with firefox
     #       https://www.reddit.com/r/firefox/comments/1ccot5c/hw_acceleration_of_vp9_decoding_on_linux_not/
     firefox
-    gerbera
+    #gerbera
     (callPackage ./google-chrome-with-video-acceleration.nix { })
     icewm
     #lutris
